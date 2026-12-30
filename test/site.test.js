@@ -149,8 +149,8 @@ test("interactive controls have labels and announced result regions", () => {
 
 test("shared styles include responsive and reduced-motion support", () => {
   const css = fs.readFileSync(path.join(root, "css/style.css"), "utf8");
-  assert.match(css, /@media\s*\(max-width:\s*900px\\)/);
-  assert.match(css, /@media\s*\(max-width:\s*600px\\)/);
+  assert.ok(css.includes("@media (max-width: 900px)"));
+  assert.ok(css.includes("@media (max-width: 600px)"));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /:focus-visible/);
 });
