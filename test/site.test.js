@@ -53,3 +53,77 @@ test("Matrix prank files and documentation references are absent", () => {
     assert.equal(fs.existsSync(path.join(root, forbidden)), false, `${forbidden} should not exist`);
   }
 });
+
+
+function createBrowserHarness() {
+  const vm = require("node:vm");
+  const script = fs.readFileSync(path.join(root, "js/script.js"), "utf8");
+  const ids = ["password", "result", "generated", "url", "urlResult", "check-password", "generate-password", "check-url"];
+  const elements = new Map(ids.map(id => [id, {
+    value: "",
+    textContent: "",
+    dataset: {},
+    listeners: {},
+    addEventListener(type, callback) { this.listeners[type] = callback; },
+    setAttribute(name, value) { this[name] = value; }
+  }]));
+  const links = [
+    { href: "https://example.test/index.html", setAttribute(name, value) { this[name] = value; } },
+    { href: "https://example.test/password.html", setAttribute(name, value) { this[name] = value; } }
+  ];
+  let ready;
+  const document = {
+    addEventListener(type, callback) { if (type === "DOMContentLoaded") ready = callback; },
+    getElementById(id) { return elements.get(id) || null; },
+    querySelectorAll(selector) { return selector === "nav a" ? links : []; }
+  };
+  const crypto = { getRandomValues(array) { array[0] = 0; return array; } };
+  vm.runInNewContext(script, {
+    document,
+    window: { location: { href: "https://example.test/password.html", pathname: "/password.html" } },
+    crypto,
+    URL
+  });
+  assert.equal(typeof ready, "function");
+  ready();
+  return { elements, links };
+}
+
+test("navigation marks the active page", () => {
+  const { links } = createBrowserHarness();
+  assert.equal(links[1]["aria-current"], "page");
+  assert.equal(links[0]["aria-current"], undefined);
+});
+
+test("password checker handles empty and strong sample inputs", () => {
+  const { elements } = createBrowserHarness();
+  elements.get("check-password").listeners.click();
+  assert.equal(elements.get("result").dataset.state, "warning");
+  elements.get("password").value = "CorrectHorseBatteryStaple!9";
+  elements.get("check-password").listeners.click();
+  assert.match(elements.get("result").textContent, /Strong by these basic checks/);
+  assert.equal(elements.get("result").dataset.state, "success");
+});
+
+test("password generator creates a 20-character output using the crypto API", () => {
+  const { elements } = createBrowserHarness();
+  elements.get("generate-password").listeners.click();
+  assert.equal(elements.get("generated").textContent.length, 20);
+  assert.equal(elements.get("generated").dataset.state, "success");
+});
+
+test("URL checker distinguishes invalid, HTTP and HTTPS addresses", () => {
+  const { elements } = createBrowserHarness();
+  const url = elements.get("url");
+  const result = elements.get("urlResult");
+  url.value = "not a URL";
+  elements.get("check-url").listeners.click();
+  assert.equal(result.dataset.state, "error");
+  url.value = "http://example.com";
+  elements.get("check-url").listeners.click();
+  assert.equal(result.dataset.state, "warning");
+  url.value = "https://example.com";
+  elements.get("check-url").listeners.click();
+  assert.equal(result.dataset.state, "success");
+  assert.match(result.textContent, /does not prove that the website is safe/);
+});
