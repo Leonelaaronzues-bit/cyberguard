@@ -127,3 +127,30 @@ test("URL checker distinguishes invalid, HTTP and HTTPS addresses", () => {
   assert.equal(result.dataset.state, "success");
   assert.match(result.textContent, /does not prove that the website is safe/);
 });
+
+
+test("all pages expose language, one primary heading and a skip link", () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /<html\\b[^>]*lang=["']en["']/i, `${page}: missing English document language`);
+    assert.equal((html.match(/<h1\\b/gi) || []).length, 1, `${page}: expected one primary heading`);
+    assert.match(html, /class=["']skip-link["'][^>]*href=["']#main["']/i, `${page}: missing skip link`);
+  }
+});
+
+test("interactive controls have labels and announced result regions", () => {
+  const password = fs.readFileSync(path.join(root, "password.html"), "utf8");
+  const tools = fs.readFileSync(path.join(root, "tools.html"), "utf8");
+  assert.match(password, /<label[^>]+for=["']password["']/i);
+  assert.match(password, /id=["']result["'][^>]+aria-live=["']polite["']/i);
+  assert.match(tools, /<label[^>]+for=["']url["']/i);
+  assert.match(tools, /id=["']urlResult["'][^>]+aria-live=["']polite["']/i);
+});
+
+test("shared styles include responsive and reduced-motion support", () => {
+  const css = fs.readFileSync(path.join(root, "css/style.css"), "utf8");
+  assert.match(css, /@media\\s*\\(max-width:\\s*900px\\)/);
+  assert.match(css, /@media\\s*\\(max-width:\\s*600px\\)/);
+  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /:focus-visible/);
+});
