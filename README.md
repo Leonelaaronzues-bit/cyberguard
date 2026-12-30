@@ -38,4 +38,4 @@ This is a static website. Open `index.html` in a browser or serve the repository
 
 ## Verification status
 
-The JavaScript syntax check passed in the available local runtime. Full browser testing, automated page/link tests and public deployment verification remain outstanding. The current environment could not resolve GitHub's host for a repository clone, so no claim of full build or end-to-end verification is made.
+On 30 December 2026 all pages were loaded in headless Chromium at 390 px and 1365 px from a local server: no script errors, broken local links or horizontal overflow. The password estimate, generator, URL format check and both Matrix page modes were exercised. The public deployment is verified separately.
