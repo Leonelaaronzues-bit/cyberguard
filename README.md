@@ -45,4 +45,4 @@ npm test
 
 ## Verification
 
-The automated tests validate local asset references, required page landmarks, and the absence of inline JavaScript event handlers. They do not replace manual browser testing, accessibility review, security review or real-device performance measurements. Deployment status must be verified separately.
+The automated tests validate all seven pages, local asset references, required page landmarks, the absence of inline JavaScript event handlers, active navigation, password-checker behavior, password generation and URL-format feedback. They are designed to run with Node.js 20 or later using `npm test` and are also configured in GitHub Actions. They do not replace real-browser testing, a full WCAG audit, a professional security assessment, or Lighthouse/Web Vitals measurements. The current source has no third-party runtime script dependencies; deployment status must be verified separately.
