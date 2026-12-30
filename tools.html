@@ -20,7 +20,7 @@
       <div class="card">
         <h3>Secure password generator</h3>
         <p>Generate a 20-character password using your browser's cryptographic random number generator.</p>
-        <button type="button" onclick="generatePassword()">Generate password</button>
+        <button id="generate-password" type="button">Generate password</button>
         <p id="generated" class="result" role="status" aria-live="polite"></p>
       </div>
       <div class="card checklist">
@@ -35,7 +35,7 @@
         <p>This checks basic URL formatting only. It cannot detect phishing or prove that a website is safe.</p>
         <label for="url">Website address</label>
         <input id="url" type="url" inputmode="url" placeholder="https://example.com">
-        <button type="button" onclick="checkURL()">Check format</button>
+        <button id="check-url" type="button">Check format</button>
         <p id="urlResult" class="result" role="status" aria-live="polite"></p>
       </div>
     </section>

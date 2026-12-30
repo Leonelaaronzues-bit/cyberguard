@@ -37,6 +37,9 @@ function checkPassword() {
 }
 
 function secureRandomIndex(max) {
+  if (!Number.isInteger(max) || max < 1 || max > 0x100000000) {
+    throw new RangeError("The random selection range is invalid.");
+  }
   const range = 0x100000000;
   const limit = Math.floor(range / max) * max;
   const values = new Uint32Array(1);
@@ -49,15 +52,19 @@ function secureRandomIndex(max) {
 function generatePassword() {
   const output = document.getElementById("generated");
   if (!output) return;
-  if (!globalThis.crypto || typeof crypto.getRandomValues !== "function") {
+  if (!globalThis.crypto || typeof globalThis.crypto.getRandomValues !== "function") {
     setResult(output, "Secure password generation is unavailable in this browser.", "error");
     return;
   }
 
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_?";
-  let password = "";
-  for (let i = 0; i < 20; i++) password += alphabet[secureRandomIndex(alphabet.length)];
-  setResult(output, password, "success");
+  try {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_?";
+    let password = "";
+    for (let i = 0; i < 20; i++) password += alphabet[secureRandomIndex(alphabet.length)];
+    setResult(output, password, "success");
+  } catch {
+    setResult(output, "The browser could not generate a secure password. Please try a supported browser.", "error");
+  }
 }
 
 function checkURL() {
@@ -101,4 +108,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("nav a").forEach(link => {
     if (link.href === window.location.href) link.setAttribute("aria-current", "page");
   });
+
+  document.getElementById("check-password")?.addEventListener("click", checkPassword);
+  document.getElementById("generate-password")?.addEventListener("click", generatePassword);
+  document.getElementById("check-url")?.addEventListener("click", checkURL);
 });
