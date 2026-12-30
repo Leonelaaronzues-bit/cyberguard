@@ -28,6 +28,7 @@ npm test
 - The estimate is educational only. It does not check breached-password databases, common-password lists or password reuse, and it must not be treated as a security audit.
 - The password generator uses `crypto.getRandomValues()`. If the Web Crypto API is unavailable, it reports that secure generation cannot be performed.
 - The URL tool checks URL structure and protocol only. HTTPS does not prove that a website is genuine or safe, and this tool does not detect phishing or malware.
+- Each page declares a restrictive Content Security Policy and a strict-origin-when-cross-origin referrer policy. Hosting-level response headers should still be configured where the platform supports them.
 - Avoid entering a password you currently use for an important account into unfamiliar websites.
 
 ## Project structure
@@ -45,4 +46,4 @@ npm test
 
 ## Verification
 
-The automated tests validate all seven pages, local asset references, required page landmarks, the absence of inline JavaScript event handlers, active navigation, password-checker behavior, password generation and URL-format feedback. They are designed to run with Node.js 20 or later using `npm test` and are also configured in GitHub Actions. They do not replace real-browser testing, a full WCAG audit, a professional security assessment, or Lighthouse/Web Vitals measurements. The current source has no third-party runtime script dependencies; deployment status must be verified separately.
+The automated tests validate all seven pages, local asset references, required page landmarks, the absence of inline JavaScript event handlers, active navigation, password-checker behavior, password generation, URL-format feedback, accessibility landmarks and labels, responsive breakpoints, reduced-motion support, and declared security policies. They are designed to run with Node.js 20 or later using `npm test` and are also configured in GitHub Actions. They do not replace real-browser testing, a full WCAG audit, a professional security assessment, or Lighthouse/Web Vitals measurements. The current source has no third-party runtime script dependencies; deployment status must be verified separately.
