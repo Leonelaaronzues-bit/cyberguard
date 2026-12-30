@@ -31,8 +31,10 @@ This is a static website. Open `index.html` in a browser or serve the repository
 - `tips.html` — cybersecurity awareness tips
 - `admin.html` — creator information
 - `contact.html` — contact page
+- `matrix-prank.html` — Matrix-themed visual prank (local simulation)
 - `css/style.css` — responsive styles
 - `js/script.js` — browser-side behavior
+- `css/matrix-prank.css` and `js/matrix-prank.js` — isolated Matrix prank presentation and behavior
 
 ## Verification status
 
