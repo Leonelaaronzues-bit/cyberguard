@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - main
-      - quality/**
   pull_request:
     branches:
       - main
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
