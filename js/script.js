@@ -105,8 +105,14 @@ function checkURL() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname.replace(/\/$/, "/index.html");
   document.querySelectorAll("nav a").forEach(link => {
-    if (link.href === window.location.href) link.setAttribute("aria-current", "page");
+    try {
+      const linkPath = new URL(link.href, window.location.href).pathname;
+      if (linkPath === currentPath) link.setAttribute("aria-current", "page");
+    } catch {
+      // Ignore malformed navigation links instead of interrupting page setup.
+    }
   });
 
   document.getElementById("check-password")?.addEventListener("click", checkPassword);
