@@ -132,8 +132,8 @@ test("URL checker distinguishes invalid, HTTP and HTTPS addresses", () => {
 test("all pages expose language, one primary heading and a skip link", () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
-    assert.match(html, /<html\\b[^>]*lang=["']en["']/i, `${page}: missing English document language`);
-    assert.equal((html.match(/<h1\\b/gi) || []).length, 1, `${page}: expected one primary heading`);
+    assert.match(html, /<html\b[^>]*lang=["']en["']/i, `${page}: missing English document language`);
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${page}: expected one primary heading`);
     assert.match(html, /class=["']skip-link["'][^>]*href=["']#main["']/i, `${page}: missing skip link`);
   }
 });
@@ -149,8 +149,8 @@ test("interactive controls have labels and announced result regions", () => {
 
 test("shared styles include responsive and reduced-motion support", () => {
   const css = fs.readFileSync(path.join(root, "css/style.css"), "utf8");
-  assert.match(css, /@media\\s*\\(max-width:\\s*900px\\)/);
-  assert.match(css, /@media\\s*\\(max-width:\\s*600px\\)/);
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\\)/);
+  assert.match(css, /@media\s*\(max-width:\s*600px\\)/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /:focus-visible/);
 });
