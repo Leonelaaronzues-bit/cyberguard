@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Use CyberGuard's simple on-device password generator and website-address format check.">
   <meta name="theme-color" content="#07111f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Security tools — CyberGuard</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,7 +22,7 @@
       <div class="card">
         <h3>Secure password generator</h3>
         <p>Generate a 20-character password using your browser's cryptographic random number generator.</p>
-        <button type="button" onclick="generatePassword()">Generate password</button>
+        <button id="generate-password" type="button">Generate password</button>
         <p id="generated" class="result" role="status" aria-live="polite"></p>
       </div>
       <div class="card checklist">
@@ -35,7 +37,7 @@
         <p>This checks basic URL formatting only. It cannot detect phishing or prove that a website is safe.</p>
         <label for="url">Website address</label>
         <input id="url" type="url" inputmode="url" placeholder="https://example.com">
-        <button type="button" onclick="checkURL()">Check format</button>
+        <button id="check-url" type="button">Check format</button>
         <p id="urlResult" class="result" role="status" aria-live="polite"></p>
       </div>
     </section>

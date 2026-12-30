@@ -1,0 +1,12 @@
+{
+  "name": "cyberguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational cybersecurity awareness website",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

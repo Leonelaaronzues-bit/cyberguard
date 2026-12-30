@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CyberGuard makes everyday cybersecurity easier to understand with practical learning resources and simple on-device tools.">
   <meta name="theme-color" content="#07111f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>CyberGuard — Protect your digital world</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,7 +22,7 @@
     <section class="hero">
       <h1>Protect your digital world</h1>
       <p>Understand everyday cybersecurity, build safer online habits and explore simple tools that run directly in your browser.</p>
-      <a href="tools.html"><button type="button">Explore the tools</button></a>
+      <a class="button" href="tools.html">Explore the tools</a>
     </section>
     <section>
       <h2>Why CyberGuard?</h2>
@@ -28,9 +30,11 @@
     </section>
     <section>
       <h2>Explore CyberGuard</h2>
+      <div class="feature-grid">
       <div class="card"><h3>Password check</h3><p>Get a basic password-strength estimate on your device. Passwords are not uploaded by this page.</p><a href="password.html">Open password test</a></div>
       <div class="card"><h3>Security tools</h3><p>Generate a password and review the format of a website address.</p><a href="tools.html">Explore tools</a></div>
       <div class="card"><h3>Security tips</h3><p>Learn simple habits that help reduce common online risks.</p><a href="tips.html">Read security tips</a></div>
+      </div>
     </section>
   </main>
   <footer><p>© 2026 CyberGuard</p></footer>
