@@ -154,3 +154,12 @@ test("shared styles include responsive and reduced-motion support", () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /:focus-visible/);
 });
+
+
+test("all pages declare a restrictive content security policy", () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /http-equiv=["']Content-Security-Policy["']/i, `${page}: missing Content Security Policy`);
+    assert.match(html, /name=["']referrer["']/i, `${page}: missing referrer policy`);
+  }
+});
