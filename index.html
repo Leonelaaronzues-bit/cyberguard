@@ -3,37 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CyberGuard makes everyday cybersecurity easier to understand with practical learning resources and simple on-device tools.">
+  <meta name="description" content="Learn practical cybersecurity habits, explore browser-based security tools and make safer decisions online with CyberGuard.">
   <meta name="theme-color" content="#07111f">
-  <title>CyberGuard — Protect your digital world</title>
+  <title>CyberGuard — Build safer digital habits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav aria-label="Main navigation">
-    <h2>🛡️ CyberGuard</h2>
-    <ul>
-      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="password.html">Password test</a></li><li><a href="tools.html">Tools</a></li><li><a href="tips.html">Tips</a></li><li><a href="admin.html">Creator</a></li><li><a href="contact.html">Contact</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CyberGuard home"><span class="brand-mark">C<span>G</span></span><span>CYBER<span class="brand-light">GUARD</span><small>SECURITY AWARENESS</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="tools.html">Tools</a><a href="tips.html">Security tips</a><a href="contact.html">Contact</a>
+      <a class="nav-cta" href="tools.html">Explore tools <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
   <main id="main">
     <section class="hero">
-      <h1>Protect your digital world</h1>
-      <p>Understand everyday cybersecurity, build safer online habits and explore simple tools that run directly in your browser.</p>
-      <a href="tools.html"><button type="button">Explore the tools</button></a>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> YOUR DIGITAL SAFETY STARTS HERE</div>
+        <h1>Be aware.<br><span>Stay secure.</span></h1>
+        <p class="hero-copy">Build safer online habits with clear cybersecurity guidance and simple tools designed to help you understand your digital world.</p>
+        <div class="hero-actions"><a class="button button-primary" href="tools.html">Explore security tools <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="about.html">Discover CyberGuard</a></div>
+        <div class="hero-proof"><span class="proof-icon">✓</span><span>Practical learning</span><i></i><span>Browser-based utilities</span><i></i><span>Privacy-minded</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Cybersecurity shield illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="shield"><div class="shield-inner">⌑</div></div>
+        <div class="float-card float-top"><span class="mini-dot"></span> DIGITAL DEFENCE <b>ACTIVE</b></div>
+        <div class="float-card float-bottom"><span class="float-symbol">⌁</span><span>Think before<br><b>you click</b></span></div>
+        <div class="visual-caption">SECURITY IS A DAILY HABIT</div>
+      </div>
     </section>
-    <section>
-      <h2>Why CyberGuard?</h2>
-      <p>Cybersecurity starts with informed choices. CyberGuard explains practical ways to protect accounts, devices and personal information.</p>
+    <section class="trust-strip" aria-label="CyberGuard principles"><div><span>01</span> Learn with clarity</div><div><span>02</span> Make informed choices</div><div><span>03</span> Protect your privacy</div></section>
+    <section class="section-block intro-section">
+      <div class="section-heading"><div class="eyebrow">WHY CYBERGUARD</div><h2>Security knowledge<br>that works in real life.</h2></div>
+      <p class="section-lead">Cybersecurity can feel complicated. We make the essentials easier to understand, so you can recognise common risks and make more confident decisions online.</p>
     </section>
-    <section>
-      <h2>Explore CyberGuard</h2>
-      <div class="card"><h3>Password check</h3><p>Get a basic password-strength estimate on your device. Passwords are not uploaded by this page.</p><a href="password.html">Open password test</a></div>
-      <div class="card"><h3>Security tools</h3><p>Generate a password and review the format of a website address.</p><a href="tools.html">Explore tools</a></div>
-      <div class="card"><h3>Security tips</h3><p>Learn simple habits that help reduce common online risks.</p><a href="tips.html">Read security tips</a></div>
+    <section class="section-block explore-section">
+      <div class="section-top"><div><div class="eyebrow">EXPLORE THE PLATFORM</div><h2>Tools for a safer digital life</h2></div><a class="text-link" href="tools.html">View all tools ↗</a></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">⌑</div><div class="feature-number">01 / PASSWORDS</div><h3>Password check</h3><p>Get a basic estimate of password strength directly in your browser. Your input is not uploaded.</p><a href="password.html">Check a password <span>↗</span></a></article>
+        <article class="feature-card featured"><div class="feature-icon">✳</div><div class="feature-number">02 / UTILITIES</div><h3>Security tools</h3><p>Explore simple browser utilities, including a password generator and a website-address format check.</p><a href="tools.html">Explore utilities <span>↗</span></a></article>
+        <article class="feature-card"><div class="feature-icon">◎</div><div class="feature-number">03 / AWARENESS</div><h3>Security tips</h3><p>Build everyday habits that help protect your accounts, devices and personal information.</p><a href="tips.html">Read the tips <span>↗</span></a></article>
+      </div>
     </section>
+    <section class="callout"><div><div class="eyebrow">START WITH ONE SMALL STEP</div><h2>Your security is worth<br>paying attention to.</h2><p>Explore the tools and learn one practical habit you can use today.</p></div><a class="button button-primary" href="tips.html">Start learning <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer><p>© 2026 CyberGuard</p></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">C<span>G</span></span><span>CYBER<span class="brand-light">GUARD</span><small>SECURITY AWARENESS</small></span></a><p>Understand the risks. Make safer choices.</p><div class="footer-links"><a href="about.html">About</a><a href="tools.html">Tools</a><a href="tips.html">Tips</a><a href="contact.html">Contact</a></div><small>© 2026 CyberGuard. Educational information, not a security guarantee.</small></footer>
   <script src="js/script.js" defer></script>
 </body>
 </html>
