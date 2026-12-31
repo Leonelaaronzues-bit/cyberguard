@@ -125,7 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.querySelector(".menu-toggle-icon").textContent = isOpen ? "☰" : "×";
   });
 
-  links.forEach(link => link.addEventListener("click", closeMenu));
+
+  links.forEach(link => {
+    const target = new URL(link.href, window.location.href);
+    if (target.pathname.replace(/\\/$/, "").endsWith(window.location.pathname.split("/").pop() || "index.html")) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+    link.addEventListener("click", closeMenu);
+  });
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeMenu();
