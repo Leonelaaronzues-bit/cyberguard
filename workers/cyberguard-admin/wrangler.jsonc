@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cyberguard-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "vars": {
+    "ADMIN_EMAIL": "leonelaaronzues@gmail.com"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "AUTH_KV",
+      "id": "354bdd3fb7d64c2baa2f629ec9d7c57c"
+    }
+  ]
+}
