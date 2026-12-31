@@ -101,4 +101,29 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("nav a").forEach(link => {
     if (link.href === window.location.href) link.setAttribute("aria-current", "page");
   });
+  const toggle = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("primary-nav");
+  if (toggle && navigation) {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      navigation.classList.toggle("open", open);
+    });
+    navigation.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+        navigation.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+        navigation.classList.remove("open");
+        toggle.focus();
+      }
+    });
+  }
 });
