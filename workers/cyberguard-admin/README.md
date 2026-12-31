@@ -1,25 +1,37 @@
 # CyberGuard Admin Worker
 
-Private, same-origin administrator entry point hosted on Cloudflare Workers. It does not depend on Cloudflare Zero Trust or a payment card.
+Private administrator dashboard hosted on Cloudflare Workers. It does not depend on Cloudflare Zero Trust or a payment card.
 
-## Required Worker bindings
+## Live address
 
-- KV namespace binding: `AUTH_KV` (used for login-attempt counters).
-- Secret: `ADMIN_PASSWORD` (a unique password used only for this admin).
-- Secret: `SESSION_SECRET` (at least 32 random bytes, base64 or hex text).
-- Variable: `ADMIN_EMAIL` (the single allowed administrator email).
+https://cyberguard-admin.leonelaaronzues.workers.dev/
+
+## Required bindings
+
+- KV namespace binding: `AUTH_KV` (login attempt counters, announcement, tips and audit log).
+- Secret: `ADMIN_PASSWORD`.
+- Secret: `SESSION_SECRET` (generated and stored in Cloudflare).
+- Variable: `ADMIN_EMAIL` (single allowed administrator email).
+
+## Dashboard features
+
+- Overview of the authenticated session and real stored content counts.
+- Create and update a site announcement in KV.
+- Create and delete cybersecurity awareness tips in KV.
+- View the audit events recorded by dashboard operations.
+- Security configuration overview and logout.
 
 ## Security behavior
 
-- The login and dashboard are served from the same Worker origin.
-- The server checks the administrator email and password.
+- Dashboard HTML and private API routes require a valid server-verified session.
 - Successful login creates an HMAC-SHA-256 signed, eight-hour session in a Secure, HttpOnly, SameSite=Strict cookie.
 - Login attempts are limited to five per IP per 15-minute window using KV.
-- Dashboard HTML is returned only after server-side session verification.
+- Mutating API routes enforce same-origin requests.
 - Responses are marked no-store; framing is denied; basic CSP and browser security headers are set.
+- Password and session secret are not stored in this repository.
 
-## Important deployment note
+## Current integration boundary
 
-Do not deploy until all bindings and secrets are configured. The Worker intentionally returns a configuration error rather than accepting logins when a required secret or KV binding is missing. Keep the password and session secret out of Git, chat messages, and client-side code.
+Announcements and tips are stored persistently in Cloudflare KV and can be managed from this dashboard. The existing static public website does not yet read these records, so changes are not automatically visible to visitors until the public pages are connected to a public, read-only content endpoint.
 
-This is the authenticated dashboard shell. Administrative data operations must be added as separately authenticated server routes before the dashboard can manage anything.
+The dashboard does not yet manage users, traffic analytics, contact submissions, or deployment settings. Those functions should only be added when their data sources and server-side permissions are implemented.
