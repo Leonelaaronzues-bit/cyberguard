@@ -102,3 +102,44 @@ document.addEventListener("DOMContentLoaded", () => {
     if (link.href === window.location.href) link.setAttribute("aria-current", "page");
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar");
+  const toggle = document.querySelector(".menu-toggle");
+  const links = document.querySelectorAll(".nav-links a");
+  if (!sidebar || !toggle) return;
+
+  const closeMenu = () => {
+    sidebar.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.querySelector(".menu-toggle-label").textContent = "Menu";
+    toggle.querySelector(".menu-toggle-icon").textContent = "☰";
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    sidebar.classList.toggle("is-open", !isOpen);
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.querySelector(".menu-toggle-label").textContent = isOpen ? "Menu" : "Close";
+    toggle.querySelector(".menu-toggle-icon").textContent = isOpen ? "☰" : "×";
+  });
+
+
+  links.forEach(link => {
+    const target = new URL(link.href, window.location.href);
+    if (target.pathname.replace(/\\/$/, "").endsWith(window.location.pathname.split("/").pop() || "index.html")) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+});
