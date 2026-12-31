@@ -83,7 +83,9 @@ async function handleLogin(request, env) {
   }
   const supplied = await sign(password, env.SESSION_SECRET);
   const expected = await sign(env.ADMIN_PASSWORD, env.SESSION_SECRET);
-  let passwordMismatch = supplied.length ^ expected.length;\n  for (let i = 0; i < Math.min(supplied.length, expected.length); i++) passwordMismatch |= supplied.charCodeAt(i) ^ expected.charCodeAt(i);\n  if (passwordMismatch) {
+  let passwordMismatch = supplied.length ^ expected.length;
+  for (let i = 0; i < Math.min(supplied.length, expected.length); i++) passwordMismatch |= supplied.charCodeAt(i) ^ expected.charCodeAt(i);
+  if (passwordMismatch) {
     record.count += 1; await env.AUTH_KV.put(key, JSON.stringify(record), { expirationTtl: WINDOW_SECONDS });
     return json({ error: "Identifiants incorrects." }, 401);
   }
