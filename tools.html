@@ -10,9 +10,21 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav aria-label="Main navigation">
-    <h2>🛡️ CyberGuard</h2>
-    <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="password.html">Password test</a></li><li><a href="tools.html">Tools</a></li><li><a href="tips.html">Tips</a></li><li><a href="admin.html">Creator</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <nav class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="CyberGuard home"><span class="brand-mark" aria-hidden="true">🛡</span><span>CyberGuard</span></a>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+      <span class="menu-toggle-icon" aria-hidden="true">☰</span><span class="menu-toggle-label">Menu</span>
+    </button>
+    <ul class="nav-links" id="primary-navigation">
+      <li><a href="index.html"><span aria-hidden="true">⌂</span>Home</a></li>
+      <li><a href="about.html"><span aria-hidden="true">◉</span>About</a></li>
+      <li><a href="password.html"><span aria-hidden="true">⌑</span>Password test</a></li>
+      <li><a href="tools.html"><span aria-hidden="true">⚙</span>Security tools</a></li>
+      <li><a href="tips.html"><span aria-hidden="true">▤</span>Security tips</a></li>
+      <li><a href="admin.html"><span aria-hidden="true">✦</span>Creator</a></li>
+      <li><a href="contact.html"><span aria-hidden="true">✉</span>Contact</a></li>
+    </ul>
+    <div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><span>Learn. Explore. Protect.</span></div>
   </nav>
   <main id="main">
     <section class="hero"><h1>🛠️ Security tools</h1><p>Small utilities that run locally in your browser.</p></section>
